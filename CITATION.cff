@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: "Research Agent"
+    given-names: "Autonomous"
+title: "SynthPaper: An LLM-Powered Autonomous Research Agent"
+version: 1.0.0
+date-released: 2025-01-01
+url: "https://github.com/yourusername/SynthPaper"
+repository-code: "https://github.com/yourusername/SynthPaper"
+license: MIT
+

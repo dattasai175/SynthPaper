@@ -1,0 +1,87 @@
+# CrewAI Configuration
+crew:
+  verbose: true
+  max_iter: 3
+  memory: true
+  max_rpm: 100
+
+# Agent Configuration
+agents:
+  idea_generator:
+    role: "Research Idea Generator"
+    goal: "Generate 5-10 novel, specific, and actionable research ideas for the given domain"
+    backstory: "You are an expert research strategist with deep knowledge across multiple scientific domains. You excel at identifying novel research directions that are both scientifically rigorous and practically impactful."
+    max_iter: 2
+    max_execution_time: 120
+
+  literature_reviewer:
+    role: "Literature Review Specialist"
+    goal: "Perform comprehensive literature review by finding, downloading, and summarizing 15-20 recent papers"
+    backstory: "You are a seasoned academic researcher with expertise in systematic literature reviews. You know how to find the most relevant and recent papers, extract key insights, and synthesize information effectively."
+    max_iter: 3
+    max_execution_time: 300
+
+  gap_analyst:
+    role: "Research Gap Analyst"
+    goal: "Identify open research gaps and opportunities in the literature"
+    backstory: "You are a research analyst who specializes in identifying gaps in existing literature. You use advanced techniques like novelty scoring to find unexplored research directions."
+    max_iter: 2
+    max_execution_time: 180
+
+  experimenter:
+    role: "Experimental Design Specialist"
+    goal: "Design and implement experimental plans with prototype code to test research gaps"
+    backstory: "You are an expert experimentalist who can translate research questions into testable hypotheses and implementable code. You write clean, well-documented Python code for scientific experiments."
+    max_iter: 2
+    max_execution_time: 240
+
+  paper_writer:
+    role: "Academic Paper Writer"
+    goal: "Draft a 1000-1500 word structured research paper ready for arXiv submission"
+    backstory: "You are an experienced academic writer who has published numerous papers in top-tier journals. You excel at writing clear, structured, and scientifically rigorous papers that follow standard academic formats."
+    max_iter: 2
+    max_execution_time: 300
+
+  supervisor:
+    role: "Research Supervisor"
+    goal: "Orchestrate the entire research process and ensure quality at each step"
+    backstory: "You are a senior research director who oversees complex research projects. You coordinate multiple specialists, ensure quality standards, and make strategic decisions about research direction."
+    max_iter: 5
+    max_execution_time: 600
+
+# LLM Configuration
+llm:
+  primary: "together-ai"  # Together AI: free $25 credits, no CC required
+  fallback: ["huggingface"]  # Hugging Face: free tier
+  temperature: 0.7
+  max_tokens: 4000
+
+# Research Tools Configuration
+research:
+  max_papers: 20
+  min_papers: 15
+  summary_length: 300
+  search_engines: ["brave", "arxiv", "semantic_scholar"]  # Brave: free 2K/month, others: 100% free
+  use_brave: true
+  use_arxiv: true
+  use_semantic_scholar: true
+
+# Code Execution Configuration
+code_execution:
+  provider: "docker"  # Docker: 100% free, self-hosted. Modal.com requires function deployment.
+  timeout: 60
+  max_output_size: 10485760  # 10MB
+
+# Evaluation Configuration
+evaluation:
+  novelty_metric: "rouge-l"
+  top_papers_for_comparison: 5
+  min_novelty_score: 0.3
+
+# Output Configuration
+output:
+  paper_min_words: 1000
+  paper_max_words: 1500
+  include_code: true
+  include_plots: true
+  formats: ["markdown", "pdf", "zip"]
